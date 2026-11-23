@@ -1,0 +1,13 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Kramer;Simon;;;
+FN:Simon Kramer
+ORG:Qashivo
+TITLE:Founder & CEO
+TEL;TYPE=CELL,VOICE:+447716273336
+EMAIL;TYPE=INTERNET,WORK:simon@qashivo.com
+item1.URL:https://qashivo.com
+item1.X-ABLabel:Website
+item2.URL:https://cal.eu/simon-kramer-5051hr/15min
+item2.X-ABLabel:Book a 15-minute demo
+END:VCARD

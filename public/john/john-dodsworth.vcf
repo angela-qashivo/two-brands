@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Dodsworth;John;;;
+FN:John Dodsworth
+ORG:Qashivo
+TITLE:Director & Head of Partnerships
+TEL;TYPE=CELL,VOICE:+447881308818
+EMAIL;TYPE=INTERNET,WORK:john@qashivo.com
+item1.URL:https://qashivo.com
+item1.X-ABLabel:Website
+END:VCARD

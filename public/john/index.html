@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>John Dodsworth · Qashivo</title>
+<meta name="description" content="John Dodsworth, Director and Head of Partnerships at Qashivo. Save my contact.">
+<meta name="theme-color" content="#0F172A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#FAF8F3; --navy:#0F172A; --teal:#0FB7C4; --slate:#475569; --line:#E7E2D6; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--navy); background: var(--paper); min-height:100vh;
+    background-image:
+      radial-gradient(60% 40% at 0% 0%, rgba(15,183,196,.10), transparent 70%),
+      radial-gradient(50% 40% at 100% 100%, rgba(184,114,30,.08), transparent 70%);
+    display:flex; justify-content:center; padding: max(24px, env(safe-area-inset-top)) 20px 40px;
+  }
+  main { width:100%; max-width:420px; }
+  .hero { background:var(--navy); color:#fff; border-radius:24px; padding:32px 28px 28px; position:relative; overflow:hidden; }
+  .hero::after { content:""; position:absolute; right:-80px; top:-80px; width:220px; height:220px; border-radius:50%;
+    background: radial-gradient(circle, rgba(15,183,196,.35), transparent 70%); }
+  .eyebrow { font-size:11px; font-weight:600; letter-spacing:1.6px; text-transform:uppercase; color:var(--teal); }
+  h1 { font-size:32px; font-weight:800; letter-spacing:-1px; margin-top:14px; }
+  .role { font-size:15px; color:#CBD5E1; margin-top:4px; }
+  .pitch { font-size:14px; line-height:1.55; color:#CBD5E1; margin-top:18px; }
+  .save { display:block; text-align:center; margin-top:24px; background:var(--teal); color:var(--navy);
+    font-weight:600; font-size:16px; padding:15px; border-radius:999px; text-decoration:none; }
+  .save:active { transform:scale(.98); }
+  .list { margin-top:16px; background:#fff; border:1px solid var(--line); border-radius:20px; overflow:hidden; }
+  .row { display:flex; align-items:center; gap:14px; padding:16px 20px; text-decoration:none; color:var(--navy); }
+  .row + .row { border-top:1px solid var(--line); }
+  .icon { width:36px; height:36px; border-radius:10px; background:rgba(15,183,196,.12); display:grid; place-items:center; flex:none; }
+  .icon svg { width:18px; height:18px; stroke:var(--navy); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .label { font-size:11px; font-weight:600; letter-spacing:1.2px; text-transform:uppercase; color:var(--slate); }
+  .value { font-size:15px; font-weight:500; margin-top:2px; font-variant-numeric:tabular-nums; }
+  .chev { margin-left:auto; color:#94A3B8; font-size:20px; }
+  .products { margin-top:16px; display:grid; gap:10px; }
+  .product { background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px 20px; font-size:14px; line-height:1.5; color:var(--slate); }
+  .product b { color:var(--navy); font-weight:600; }
+  footer { text-align:center; font-size:12px; color:#94A3B8; margin-top:28px; }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="eyebrow">Qashivo</div>
+    <h1>John Dodsworth</h1>
+    <div class="role">Director &amp; Head of Partnerships</div>
+    <p class="pitch">AI credit control and cashflow forecasting for UK businesses, so late payment stops being their problem.</p>
+    <a class="save" id="save" href="#" download="John-Dodsworth.vcf">Save contact</a>
+  </section>
+
+  <nav class="list">
+    <a class="row" href="tel:+447881308818">
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
+      <span><div class="label">Mobile</div><div class="value">07881 308818</div></span><span class="chev">›</span>
+    </a>
+    <a class="row" href="mailto:john@qashivo.com">
+      <span class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span>
+      <span><div class="label">Email</div><div class="value">john@qashivo.com</div></span><span class="chev">›</span>
+    </a>
+    <a class="row" href="https://qashivo.com">
+      <span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span>
+      <span><div class="label">Website</div><div class="value">qashivo.com</div></span><span class="chev">›</span>
+    </a>
+  </nav>
+
+  <div class="products">
+    <div class="product"><b>Qashivo</b> chases overdue invoices by email, text and call, and forecasts your cashflow week by week.</div>
+    <div class="product"><b>Qollect</b> runs credit control across a factoring book for invoice finance lenders, so every debtor and every balance is chased.</div>
+    <div class="product"><b>Qonfirm</b> verifies invoices for invoice finance lenders by email and AI voice.</div>
+  </div>
+
+  <footer>Qashivo is a trading name of Nexus KPI Limited</footer>
+</main>
+<script>
+  // Contact card built in the page, so the button works without a separate file
+  const vcard = [
+    "BEGIN:VCARD","VERSION:3.0","N:Dodsworth;John;;;","FN:John Dodsworth","ORG:Qashivo","TITLE:Director & Head of Partnerships",
+    "TEL;TYPE=CELL,VOICE:+447881308818","EMAIL;TYPE=INTERNET,WORK:john@qashivo.com",
+    "item1.URL:https://qashivo.com","item1.X-ABLabel:Website",
+    "END:VCARD"].join("\r\n");
+  document.getElementById("save").href = "data:text/vcard;charset=utf-8," + encodeURIComponent(vcard);
+</script>
+</body>
+</html>
