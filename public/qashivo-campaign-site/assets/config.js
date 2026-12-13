@@ -17,9 +17,9 @@ window.QASHIVO_CAMPAIGN = {
   calInline: "click",
 
   // 4. Video files (Cloudflare R2 public URLs). Leave "" to show the placeholder.
-  //    hook = the two-minute film on hello-c1 to hello-c4. Paste the R2 link to qashivo-film-v5.mp4 between the quotes.
+  //    hook = the two-minute film on hello-c1 to hello-c4, stored with the site's other films in public/qashivo-site-videos/
   videos: {
-    hook: "",
+    hook: "/qashivo-site-videos/qashivo-film-v5.mp4",
     walkthrough: ""
   },
 
