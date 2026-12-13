@@ -45,7 +45,6 @@ body {
   line-height: 1.5;
   color: var(--p-ink);
   background: var(--p-surface);
-  font-feature-settings: "tnum" 1;
 }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -280,3 +279,120 @@ a { color: inherit; }
   .site-header .btn { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- December 2026 campaign rebuild additions ---------- */
+
+/* To-confirm markers: anything in amber is a placeholder and must be replaced before launch */
+.tbc { background: #e8a24a33; border-bottom: 1px dashed #b8721e; padding: 0 3px; border-radius: 2px; }
+.night .tbc { background: #e8a24a2e; color: #f3c88f; border-bottom-color: var(--amber); }
+.placeholder-note {
+  display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase;
+  color: #8a5412; background: #e8a24a33; border: 1px dashed #b8721e; border-radius: var(--radius-sm);
+  padding: 4px 8px; margin-bottom: 18px;
+}
+
+/* Four columns: What Charlie does */
+.three.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.three.four > div { padding-right: 22px; }
+.three.four > div + div { padding-left: 22px; }
+
+/* Welcome panel shown in place of the form when the link carries a contact code */
+.welcome { display: none; }
+.has-cid .welcome { display: block; }
+.has-cid #walkthrough-form { display: none; }
+.welcome .heading { margin-bottom: 8px; }
+
+/* Founder */
+.founder { grid-template-columns: 148px minmax(0, 1fr); }
+.founder img.photo {
+  width: 148px; height: 148px; border-radius: 50%; object-fit: cover; object-position: 50% 20%;
+  padding: 0; background: #e9e5da; border: 1px solid var(--p-hairline);
+}
+
+/* Case study */
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 28px; }
+.tile { background: var(--p-raised); border: 1px solid var(--p-hairline); border-radius: var(--radius-lg); padding: 22px; }
+.tile .num { font-size: 11px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--p-accent-ink); margin: 0 0 10px; }
+.tile .value { font-size: 28px; line-height: 1.15; font-weight: 800; letter-spacing: -0.8px; margin: 0 0 6px; }
+.tile p { margin: 0; color: var(--p-muted); font-size: 15px; }
+.case-body { max-width: 46em; }
+.case-body p { margin: 0 0 14px; }
+.quote { margin: 24px 0 0; padding: 4px 0 4px 20px; border-left: 2px solid var(--teal); max-width: 40em; }
+.quote p { font-size: 18px; line-height: 1.5; margin: 0 0 8px; }
+.quote footer { font-size: 14px; color: var(--p-muted); }
+
+/* FAQ */
+.faq { border-top: 1px solid var(--p-hairline); max-width: 820px; }
+.faq details { border-bottom: 1px solid var(--p-hairline); }
+.faq summary {
+  list-style: none; cursor: pointer; padding: 18px 36px 18px 0; position: relative;
+  font-size: 16px; font-weight: 600; line-height: 1.35;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+"; position: absolute; right: 4px; top: 14px; font-size: 22px; font-weight: 400; color: var(--p-accent-ink);
+}
+.faq details[open] summary::after { content: "\2212"; }
+.faq summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.faq details p { margin: 0 0 18px; color: var(--p-muted); max-width: 44em; }
+
+/* Walkthrough page: chapters read as buttons */
+.chapter { grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; padding: 18px 12px 18px 0; }
+.chapter .go {
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+  font-size: 13px; font-weight: 600; color: var(--p-ink);
+  border: 1px solid var(--p-faint); border-radius: 999px; padding: 8px 14px;
+}
+.chapter .go::before { content: ""; border-left: 9px solid currentColor; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.chapter:hover .go { background: var(--navy); color: #fff; border-color: var(--navy); }
+.chapter.is-current .t { color: var(--p-ink); }
+.chapter.is-current { background: #0fb7c414; }
+
+/* Walkthrough page: calendar on the page */
+.cal-embed {
+  background: var(--p-raised); border: 1px solid var(--p-hairline); border-radius: var(--radius-lg);
+  min-height: 220px; display: grid; place-items: center; text-align: center; padding: 32px; overflow: hidden;
+}
+.cal-embed.loaded { padding: 0; display: block; }
+.cal-embed iframe { width: 100%; height: 720px; border: 0; display: block; }
+.cal-embed p { margin: 0 0 18px; color: var(--p-muted); max-width: 34em; }
+.cal-alt { margin-top: 14px; }
+
+@media (max-width: 960px) {
+  .three.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .three.four > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .three.four > div:nth-child(n+3) { border-top: 1px solid var(--p-hairline); margin-top: 24px; }
+  .tiles { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .three.four { grid-template-columns: 1fr; }
+  .three.four > div:nth-child(n+3) { margin-top: 0; }
+  .founder img.photo { width: 120px; height: 120px; }
+  .chapter { grid-template-columns: 52px minmax(0, 1fr); }
+  .chapter .go { display: none; }
+  .cal-embed iframe { height: 820px; }
+}
+
+/* Tabular figures only where numbers line up. Applied page-wide it widened every hyphen, so "two-minute" read as "two - minute". */
+.chapter .t, .tile .value, .steps .num { font-variant-numeric: tabular-nums; font-feature-settings: normal; }
+
+/* One-click visitors see the welcome line in place of the card's own heading */
+.has-cid .card-intro { display: none; }
+
+/* Case study: three figures in columns divided by hairlines, then the story and the quote full width */
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--p-hairline); margin-bottom: 40px; }
+.facts > div { padding: 28px 28px 0 0; }
+.facts > div + div { padding-left: 28px; border-left: 1px solid var(--p-hairline); }
+.facts .num { font-size: 12px; font-weight: 600; letter-spacing: 1.6px; color: var(--p-accent-ink); margin: 0 0 12px; }
+.facts .value { font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -1px; color: var(--p-ink); margin: 0 0 16px; font-variant-numeric: tabular-nums; }
+.facts p { margin: 0; color: var(--p-ink); }
+#result .case-body { max-width: none; }
+#result .case-body > p { margin: 0 0 24px; }
+#result .quote { margin: 0; padding: 24px 0 0; border-left: 0; border-top: 1px solid var(--p-hairline); max-width: none; }
+#result .quote p { font-size: 16px; color: var(--p-muted); margin: 0 0 12px; }
+#result .quote footer { font-size: 12px; }
+@media (max-width: 720px) {
+  .facts { grid-template-columns: 1fr; }
+  .facts > div { padding: 20px 0; }
+  .facts > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--p-hairline); }
+}
