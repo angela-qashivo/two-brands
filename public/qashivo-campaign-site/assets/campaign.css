@@ -396,3 +396,7 @@ a { color: inherit; }
   .facts > div { padding: 20px 0; }
   .facts > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--p-hairline); }
 }
+
+/* Mid-page call to action after the case study */
+.mid-cta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 40px; }
+.mid-cta span { font-size: 14px; color: var(--p-muted); }
