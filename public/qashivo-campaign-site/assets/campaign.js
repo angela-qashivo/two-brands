@@ -197,6 +197,13 @@ window.QASHIVO_ANGLES = {
     var poster = frame.getAttribute("data-poster");
     if (poster) v.setAttribute("poster", poster);
     v.src = src;
+    // Captions: a .vtt file on this site, set in config.js as captions: { walkthrough: "assets/..." }
+    var cap = C.captions && C.captions[name];
+    if (cap) {
+      var tr = document.createElement("track");
+      tr.kind = "captions"; tr.srclang = "en"; tr.label = "English"; tr.src = cap; tr.default = true;
+      v.appendChild(tr);
+    }
     var ph = frame.querySelector(".video-placeholder");
     if (ph) ph.remove();
     frame.insertBefore(v, frame.firstChild);
@@ -229,7 +236,7 @@ window.QASHIVO_ANGLES = {
       chapterButtons.forEach(function (b) { b.classList.toggle("is-current", b === current); });
     });
   })();
-  // A link can open at a chapter: watch.html?t=300 starts at 05:00 (used by the "start at 05:00" email)
+  // A link can open at a chapter: watch.html?t=152 starts at 02:32 (chapter 3, What Charlie prepares overnight)
   (function () {
     var t = parseFloat(params.get("t"));
     var frame = document.querySelector("[data-video='walkthrough']");
