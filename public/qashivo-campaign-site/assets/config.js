@@ -20,9 +20,10 @@ window.QASHIVO_CAMPAIGN = {
   //    hook = the two-minute film on hello-c1 to hello-c4, stored with the site's other films in public/qashivo-site-videos/
   videos: {
     hook: "/qashivo-site-videos/qashivo-film-v5.mp4",
-    walkthrough: ""
+    walkthrough: "https://media.qashivo.com/qashivo-walkthrough.mp4" },
+captions: { walkthrough: "assets/qashivo-walkthrough.vtt"
   },
-
+  
   // 5. Where the form sends people (no need to change).
   webinarPath: "watch.html",
 
