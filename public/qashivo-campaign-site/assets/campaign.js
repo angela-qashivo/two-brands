@@ -168,6 +168,9 @@ window.QASHIVO_ANGLES = {
 
     v.addEventListener("play", function () {
       if (!started) { started = true; send(snapshot("start")); }
+      // Playing again from anywhere (play button, a chapter, "Watch again") clears the end panel
+      var overlay = v.parentNode.querySelector(".end-overlay");
+      if (overlay) overlay.classList.remove("show");
     });
     v.addEventListener("timeupdate", function () {
       if (v.currentTime > furthest) furthest = v.currentTime;
@@ -219,6 +222,8 @@ window.QASHIVO_ANGLES = {
     frame && frame.scrollIntoView({ behavior: "smooth", block: "center" });
     send({ type: "event", event: "chapter_click", r: code, campaign: campaign, page: page, where: where + ":" + seconds, session: session });
     if (!v) return;
+    var endPanel = frame.querySelector(".end-overlay");
+    if (endPanel) endPanel.classList.remove("show");
     var go = function () { v.currentTime = seconds; v.play().catch(function () {}); };
     if (v.readyState >= 1) go(); else v.addEventListener("loadedmetadata", go, { once: true });
   }
@@ -236,7 +241,7 @@ window.QASHIVO_ANGLES = {
       chapterButtons.forEach(function (b) { b.classList.toggle("is-current", b === current); });
     });
   })();
-  // A link can open at a chapter: watch.html?t=152 starts at 02:32 (chapter 3, What Charlie prepares overnight)
+  // A link can open at a chapter: watch.html?t=156 starts at 02:36 (chapter 3, What Charlie prepares overnight)
   (function () {
     var t = parseFloat(params.get("t"));
     var frame = document.querySelector("[data-video='walkthrough']");
